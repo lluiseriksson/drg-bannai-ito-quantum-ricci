@@ -707,6 +707,7 @@ def suite2_c2_phase_and_feit_higman():
     # Feit-Higman generalized 2m-gons exact curvatures:
     fh = [
         ("GQ(2,2)_W2", 2, 2, 2, 15, Fraction(19, 60)),
+        ("GQ(4,2)_U4_2", 2, 4, 2, 45, Fraction(139, 180)),
         ("GQ(3,9)", 2, 3, 9, 112, Fraction(57, 112)),
         ("GH(1,1)_C6", 3, 1, 1, 6, Fraction(0, 1)),
         ("GH(1,2)_Heawood", 3, 1, 2, 14, Fraction(-1, 2)),
@@ -767,8 +768,13 @@ def suite3_bannai_ito_exact_spectra():
         ("Grassmann_J3_6_3", 33880, 3 * 13 * 13, 3 * (13 + 13 - 1) - 1, 16),
         ("Bilinear_H3_3_3", 19683, 2 * 13 * 13, 2 * (13 + 13 - 1) - 1, 12),
         ("Alternating_Alt6_3", 3 ** 15, (3**6 - 1) * (3**5 - 1) // 8, 3**5 * 4 - 9 - 2, 90),
+        ("Quadratic_Quad5_3", 3 ** 15, (3**6 - 1) * (3**5 - 1) // 8, 3**5 * 4 - 9 - 2, 90),
         ("Hermitian_Her4_3sq", 3 ** 16, (3**8 - 1) // 4, 1, 6),
         ("DualPolar_C4_3", (1 + 3) * (1 + 9) * (1 + 27) * (1 + 81), 3 * 40, 2, 4),
+        ("HalvedDualPolar_D44_2", 3 * 5 * 9, 70, 37, 35),
+        ("HalvedDualPolar_D55_3", 4 * 10 * 28 * 82, 3630, 470, 130),
+        ("FoldedJohnson_J84", 35, 16, 6, 8),
+        ("FoldedHalfCube_Q8", 64, 28, 12, 12),
     ]
     for name, v, k, a1, c2 in giant:
         ceil = Fraction(a1, 4) + Fraction(1, v)
@@ -877,6 +883,9 @@ def suite5_twisted_grassmann_155v():
     o2_count = 0
     lo_surd = Fraction(13833, 1000)
     hi_surd = Fraction(13834, 1000)
+    # Exact cleared-integer proof that lo_surd < 239/12 - sqrt(37) < hi_surd:
+    # 239/12 - 13834/1000 = 18248/3000 < sqrt(37) < 18251/3000 = 239/12 - 13833/1000
+    assert 18248 * 18248 < 37 * 3000 * 3000 < 18251 * 18251
     for w in range(155):
         M = build_drg_master_exact(adj_tg, w, 155, 42, 17, 9)
         assert shifted_inertia(M, ceil) == (41, 1, 0)

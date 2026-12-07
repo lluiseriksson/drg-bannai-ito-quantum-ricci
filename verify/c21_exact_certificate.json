@@ -1,6 +1,6 @@
 {
   "ast_audit": "ZERO_FLOAT_AST_CLEAN",
-  "master_sha256": "f0212776ee533ebcd2d898f6f2b49a624392655b35f8b1c2824180aafacb3161",
+  "master_sha256": "4024eb80c9b77f8f8e8af13da46c1994aa177135808440ad106314cd8154e2e6",
   "paper_id": "ARR-2026-75DC6J4B258428GV",
   "suite1": {
     "Alternating_Alt4_2": {
@@ -452,6 +452,13 @@
         "s": 3,
         "t": 9,
         "v": 112
+      },
+      "GQ(4,2)_U4_2": {
+        "kappa": "139/180",
+        "m": 2,
+        "s": 4,
+        "t": 2,
+        "v": 45
       }
     }
   },
@@ -772,6 +779,28 @@
           4
         ]
       },
+      "FoldedHalfCube_Q8": {
+        "choi_dim": 262144,
+        "kappa": "193/64",
+        "parabola_margin_positive": true,
+        "params": [
+          64,
+          28,
+          12,
+          12
+        ]
+      },
+      "FoldedJohnson_J84": {
+        "choi_dim": 42875,
+        "kappa": "107/70",
+        "parabola_margin_positive": true,
+        "params": [
+          35,
+          16,
+          6,
+          8
+        ]
+      },
       "Grassmann_J3_6_3": {
         "choi_dim": 38889307072000,
         "kappa": "626781/33880",
@@ -783,6 +812,28 @@
           16
         ]
       },
+      "HalvedDualPolar_D44_2": {
+        "choi_dim": 2460375,
+        "kappa": "4999/540",
+        "parabola_margin_positive": true,
+        "params": [
+          135,
+          70,
+          37,
+          35
+        ]
+      },
+      "HalvedDualPolar_D55_3": {
+        "choi_dim": 774632341504000,
+        "kappa": "10791201/91840",
+        "parabola_margin_positive": true,
+        "params": [
+          91840,
+          3630,
+          470,
+          130
+        ]
+      },
       "Hermitian_Her4_3sq": {
         "choi_dim": 79766443076872509863361,
         "kappa": "43046725/172186884",
@@ -792,6 +843,17 @@
           1640,
           1,
           6
+        ]
+      },
+      "Quadratic_Quad5_3": {
+        "choi_dim": 2954312706550833698643,
+        "kappa": "13789299631/57395628",
+        "parabola_margin_positive": true,
+        "params": [
+          14348907,
+          22022,
+          961,
+          90
         ]
       }
     }

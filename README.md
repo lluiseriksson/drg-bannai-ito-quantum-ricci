@@ -14,9 +14,9 @@ This repository contains the manuscript (`paper/paper.tex`, `paper/ARR-2026-75DC
    ```bash
    lean -DwarningAsError=true lean/DrgBannaiItoQuantumRicci.lean
    ```
-   20 substantive all-parameter theorems, zero Mathlib, zero `sorry`, zero custom axioms, zero `native_decide`.
+   21 substantive all-parameter theorems, zero Mathlib, zero `sorry`, zero custom axioms, zero `native_decide`.
 2. **Layer 2 — AST-Audited Zero-Float Exact $\mathbb{Q}$ Verifier (`verify/verify_zero_float.py`):**
    ```bash
    python3 verify/verify_zero_float.py
    ```
-   `ZERO_FLOAT_AST_CLEAN`, pure standard library (`fractions.Fraction` + Faddeev–LeVerrier integer characteristic polynomials + Bunch–Kaufman Sylvester $LDL^T$ inertia), 6/6 suites (`master_sha256: f0212776ee533ebcd2d898f6f2b49a624392655b35f8b1c2824180aafacb3161`).
+   `ZERO_FLOAT_AST_CLEAN`, pure standard library (`fractions.Fraction` + Faddeev–LeVerrier integer characteristic polynomials + Bunch–Kaufman Sylvester $LDL^T$ inertia), 6/6 suites (`master_sha256: 4024eb80c9b77f8f8e8af13da46c1994aa177135808440ad106314cd8154e2e6`).

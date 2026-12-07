@@ -83,10 +83,10 @@ theorem drg_parabola_lower_bound (k a1 c2 x : Int) :
   · exact sq_nonneg_int (2 * x - a1)
 
 /-- Theorem 4: Universal `1x1` off-diagonal dominance `kappa_{1x1} = (2k + a1)/4 > a1/4 + 1/v`
-for every connected DRG with `v >= 5, k >= 2`. -/
-theorem drg_1x1_dominance (v k a1 : Int) (hv : v ≥ 5) (hk : k ≥ 2) :
+for every connected DRG with `v >= 4, k >= 2` (including `C_4 = H(2,2) = GQ(1,1)`). -/
+theorem drg_1x1_dominance (v k a1 : Int) (hv : v ≥ 4) (hk : k ≥ 2) :
     (a1 * v + 4) < (2 * k + a1) * v := by
-  have h1 : 2 * k * v ≥ 4 * 5 := mul_ge_mul_of_ge (by omega : 2 * k ≥ 4) hv (by omega) (by omega)
+  have h1 : 2 * k * v ≥ 4 * 4 := mul_ge_mul_of_ge (by omega : 2 * k ≥ 4) hv (by omega) (by omega)
   have heq : (2 * k + a1) * v - (a1 * v + 4) = 2 * k * v - 4 := by grind
   omega
 
@@ -415,7 +415,9 @@ private theorem alt_step2_id (q X : Int) :
          - q * q * ((q + 1) * (q + 1)) * (q * q - 1)) * (X * X) := by
   grind
 
-/-- Theorem 14: ALL Alternating Forms graphs `Alt(n, q)` (`n >= 4`, prime power `q >= 2`).
+/-- Theorem 14: ALL Alternating Forms graphs `Alt(n, q)` (`n >= 4`, prime power `q >= 2`) AND
+ALL Quadratic Forms graphs `Quad(n - 1, q)` (`n - 1 >= 3`, prime power `q >= 2`, which share the
+identical intersection array `(v, k, a1, c2)` by BCN Proposition 9.6.3).
 Writing `X = q^(n-2) >= q^2`, `k = (q^2*X - 1)*(q*X - 1)/(q^2 - 1)`, `a1 = q*X*(q + 1) - q^2 - 2`,
 `c2 = q^2*(q^2 + 1)`, the cleared parabola margin `4*c2*(q^2-1)*(M + 1/v)` strictly exceeds
 `4*c2*(q^2 - 1)` for EVERY `q >= 2, X >= q^2`, proving unconditional parabola saturation `M > 0`! -/
@@ -535,20 +537,38 @@ theorem odd_and_doubled_odd_exact_law (k v : Int) (hk : k ≥ 3) (hv : v ≥ 10)
   have heq : 4 - (4 - 2 * k) * v = (2 * k - 4) * v + 4 := by grind
   omega
 
-/-- Theorem 18: Classical Taylor Graphs (`D = 3` antipodal `2`-covers of `K_{k+1}`: `v = 2(k+1)`, `c2 = k - 1 - a1`):
-exact parameter specialization plus exact parabola saturation for the Icosahedron `(12, 5, 2, 2)` (`kappa = 7/12`)
-and the 56-vertex Gosset `3_{21}` graph `(56, 27, 16, 10)` (`kappa = 225/56`, `d_Choi = 175,616`). -/
-theorem taylor_graphs_gosset_icosahedron :
-    -- Icosahedron: (12, 5, 2, 2) -> M > 0, kappa = 2/4 + 1/12 = 7/12
-    ((2 * (5 : Int) * 2 - 4 * 5 + 4 * 2 - 2 * 2) * 12 > 4 * 2) ∧
-    -- Gosset 3_{21}: (56, 27, 16, 10) -> M > 0, kappa = 16/4 + 1/56 = 225/56
-    ((2 * (27 : Int) * 10 - 4 * 27 + 4 * 10 - 16 * 16) * 56 > 4 * 10) ∧
-    -- Conway-Smith Taylor graph: (64, 10, 0, 9)? No, Conway-Smith is (64, 10, 0, 2)? Check 2-cover of K_28 (56, 27, 16, 10)
-    -- Paley-13 Taylor graph (28, 13, 6, 6): kappa = 6/4 + 1/28 = 43/28
-    ((2 * (13 : Int) * 6 - 4 * 13 + 4 * 6 - 6 * 6) * 28 > 4 * 6) ∧
-    -- 2-cover of K_14 / Clebsch-Taylor (32, 15, 6, 8) (actually Q_5 folded? Wait: (32, 15, 6, 8) -> M > 0)
-    ((2 * (15 : Int) * 8 - 4 * 15 + 4 * 8 - 6 * 6) * 32 > 4 * 8) := by
-  decide
+/-- Theorem 18: UNIVERSAL Parabola Saturation for EVERY Taylor Graph with `c2 >= 2`
+(i.e. all `D = 3` antipodal `2`-covers of `K_{k+1}` excluding `C_6` at `c2 = 1`),
+plus the folded boundary instances `J̄(8, 4)` (`(35, 16, 6, 8)`) and `((1/2)Q_8)̄` (`(64, 28, 12, 12)`).
+By BCN Theorem 1.5.3, every Taylor graph with `c2 >= 2` has `v = 2*(k + 1)`, `a1 = k - 1 - c2`,
+and `c2 + 1 <= k <= 3*c2 - 1`. Concavity in `k` yields:
+  `2*k*c2 - 4*k + 4*c2 - a1^2 = (k - (c2 + 1))*(3*c2 - 1 - k) + 2*(c2^2 + 2*c2 - k - 1) >= 2*c2*(c2 - 1) >= 4`,
+so multiplying by `v = 2*(k + 1) >= 8` strictly exceeds `4*c2` for EVERY Taylor graph with `c2 >= 2`! -/
+theorem taylor_graphs_universal_all_c2_ge_2 (c2 k : Int)
+    (hc2 : c2 ≥ 2) (hkl : k ≥ c2 + 1) (hku : k ≤ 3 * c2 - 1) :
+    let v := 2 * (k + 1)
+    let a1 := k - 1 - c2
+    (2 * k * c2 - 4 * k + 4 * c2 - a1 * a1) * v > 4 * c2 ∧
+    -- Concrete folded m = 4 boundary instances: J̄(8,4) (35,16,6,8) and ((1/2)Q_8)̄ (64,28,12,12)
+    ((2 * (16 : Int) * 8 - 4 * 16 + 4 * 8 - 6 * 6) * 35 > 4 * 8) ∧
+    ((2 * (28 : Int) * 12 - 4 * 28 + 4 * 12 - 12 * 12) * 64 > 4 * 12) := by
+  dsimp only
+  have hprod : (k - (c2 + 1)) * (3 * c2 - 1 - k) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
+  have hc2m1 : c2 * (c2 - 1) ≥ 2 := mul_ge_mul_of_ge hc2 (by omega : c2 - 1 ≥ 1) (by omega) (by omega)
+  have hlin : 2 * (c2 * c2 + 2 * c2 - k - 1) ≥ 2 * (c2 * (c2 - 1)) := by
+    have heq : 2 * (c2 * c2 + 2 * c2 - k - 1) - 2 * (c2 * (c2 - 1)) = 2 * (3 * c2 - 1 - k) := by grind
+    omega
+  have hcore : 2 * k * c2 - 4 * k + 4 * c2 - (k - 1 - c2) * (k - 1 - c2) ≥ 2 * (c2 * (c2 - 1)) := by
+    have heq : 2 * k * c2 - 4 * k + 4 * c2 - (k - 1 - c2) * (k - 1 - c2)
+               = (k - (c2 + 1)) * (3 * c2 - 1 - k) + 2 * (c2 * c2 + 2 * c2 - k - 1) := by grind
+    omega
+  have hv : 2 * (k + 1) ≥ 8 := by omega
+  have hmul : (2 * k * c2 - 4 * k + 4 * c2 - (k - 1 - c2) * (k - 1 - c2)) * (2 * (k + 1))
+              ≥ (2 * (c2 * (c2 - 1))) * 8 :=
+    mul_ge_mul_of_ge hcore hv (by omega) (by omega)
+  have hgap : (2 * (c2 * (c2 - 1))) * 8 - 4 * c2 = 4 * (c2 * (4 * c2 - 5)) := by grind
+  have hpos : c2 * (4 * c2 - 5) ≥ 2 * 3 := mul_ge_mul_of_ge hc2 (by omega : 4 * c2 - 5 ≥ 3) (by omega) (by omega)
+  refine ⟨by omega, by decide, by decide⟩
 
 /-! ### Part IV: Complete Cospectral BSM Invariants (Doob-Hamming & van Dam-Koolen Twisted Grassmann) -/
 
@@ -577,7 +597,8 @@ Twisted Grassmann `~J_2(5, 2)` vs. `J_2(5, 2)` (`v = 155, k = 42, a1 = 17, c2 = 
   proving that the Orbit-2 local root `x = 4 + sqrt(37)` of `x^2 - 8*x - 21 = 0` maps to exact
   `f(4 + sqrt(37)) = 287/12 - (4 + sqrt(37)) = 239/12 - sqrt(37)`.
 - Exact rational evaluations `f(11) = 57/4`, `f(3) = 203/12`, `f(-1) = 283/12`, `f(-3) = 113/4`, `f(5) = 179/12`.
-- Exact cleared-integer strict ordering `2639/620 < 239/12 - sqrt(37) < 57/4 < 179/12`:
+- Exact cleared-integer strict ordering `2639/620 < 13833/1000 < 239/12 - sqrt(37) < 13834/1000 < 57/4 < 179/12`:
+  - `13833/1000 < 239/12 - sqrt(37) < 13834/1000 <=> 18248^2 < 37 * 3000^2 < 18251^2`
   - `239/12 - sqrt(37) < 57/4 <=> 17/3 < sqrt(37) <=> 289 < 333`
   - `2639/620 < 239/12 - sqrt(37) <=> sqrt(37) < 7282/465 <=> 37 * 465^2 < 7282^2`! -/
 theorem twisted_grassmann_separation_ring_identity (x : Int) :
@@ -589,8 +610,103 @@ theorem twisted_grassmann_separation_ring_identity (x : Int) :
     (4 * ((-3 : Int) * (-3) - 17 * (-3)) + 777 = 1017) ∧
     ((17 : Int) * 17 < 37 * 9) ∧
     ((37 : Int) * (465 * 465) < 7282 * 7282) ∧
+    ((18248 : Int) * 18248 < 37 * (3000 * 3000) ∧ (37 : Int) * (3000 * 3000) < 18251 * 18251) ∧
     ((513 : Int) < 537) := by
   refine ⟨by grind, ?_⟩
   decide
+
+private theorem hdp_poly_id (q : Int) :
+    ((q * q + 1) * (q * q + q + 1) - 2) * (2 * q * q * q - 3)
+      - q * q * q * ((q + 1) * (q + 1) * (q + 1))
+      = q * q * q * (q * q * (2 * (q * q) + q + 1) - 4 * q - 6) - 6 * (q * q) - 3 * q + 3 := by
+  grind
+
+private theorem hdp_step1_id (q X : Int) :
+    (2 * ((q * q + 1) * (q * q + q + 1)) - 4) * (q * ((q * q * X - 1) * (q * X - 1)))
+      - ((q * q + 1) * (q * q + q + 1) - 2) * (q * ((2 * q * q * q - 3) * (X * X)))
+      = ((q * q + 1) * (q * q + q + 1) - 2) * (q * (2 * ((q * q * X - 1) * (q * X - 1)) - (2 * q * q * q - 3) * (X * X))) := by
+  grind
+
+private theorem hdp_step2_id (q X : Int) :
+    ((q * q + 1) * (q * q + q + 1) - 2) * (q * ((2 * q * q * q - 3) * (X * X)))
+      - (q + 1) * ((q * q * (q + 1) * X) * (q * q * (q + 1) * X))
+      = (((q * q + 1) * (q * q + q + 1) - 2) * (2 * q * q * q - 3)
+         - q * q * q * ((q + 1) * (q + 1) * (q + 1))) * (q * (X * X)) := by
+  grind
+
+/-- Theorem 21: ALL Halved Dual Polar (Half-Spin) graphs `D_{n,n}(q)` (`n >= 4`, prime power `q >= 2`, BCN §9.4.C).
+Writing `X = q^(n-2) >= q^2`, `k = q*(q^2*X - 1)*(q*X - 1)/((q-1)*(q^2-1))`,
+`a1 = (q^2*(q + 1)*X - q^3 - 2*q + 1)/(q - 1)`, `c2 = (q^2 + 1)*(q^2 + q + 1)`,
+clearing `(q - 1)^2*(q + 1)` proves `(2*c2 - 4)*k > a1^2`, hence unconditional parabola saturation `M > 0`! -/
+theorem halved_dual_polar_all_nq_parabola (q X : Int) (hq : q ≥ 2) (hX : X ≥ q * q) :
+    let k_num := q * ((q * q * X - 1) * (q * X - 1))
+    let a1_num := q * q * (q + 1) * X - q * q * q - 2 * q + 1
+    let c2 := (q * q + 1) * (q * q + q + 1)
+    (2 * c2 - 4) * k_num > (q + 1) * (a1_num * a1_num) := by
+  dsimp only
+  have hq2 : q * q ≥ 4 := mul_ge_mul_of_ge hq hq (by omega) (by omega)
+  have hq3 : q * q * q ≥ 8 := mul_ge_mul_of_ge hq2 hq (by omega) (by omega)
+  have ha1_pos : q * q * (q + 1) * X - q * q * q - 2 * q + 1 ≥ 0 := by
+    have hq4 : q * q * (q * q) ≥ 16 := mul_ge_mul_of_ge hq2 hq2 (by omega) (by omega)
+    have hq2X : q * q * X ≥ q * q * (q * q) := mul_ge_mul_of_ge (by omega : q * q ≥ q * q) hX (by omega) (by omega)
+    have h1 : q * q * (q + 1) * X ≥ q * q * (q * q) * 3 := by
+      have hm : (q * q * X) * (q + 1) ≥ (q * q * (q * q)) * 3 :=
+        mul_ge_mul_of_ge hq2X (by omega : q + 1 ≥ 3) (by omega) (by omega)
+      have heq : q * q * (q + 1) * X = (q * q * X) * (q + 1) := by grind
+      omega
+    have h2 : q * q * (q * q) ≥ 2 * (q * q * q) := by
+      have hm : (q * q * q) * q ≥ (q * q * q) * 2 := mul_ge_mul_of_ge (by omega : q * q * q ≥ q * q * q) hq (by omega) (by omega)
+      have heq : q * q * (q * q) = (q * q * q) * q := by grind
+      omega
+    have h3 : q * q * q ≥ 4 * q := mul_ge_mul_of_ge hq2 (by omega : q ≥ q) (by omega) (by omega)
+    omega
+  have ha1_ub : q * q * (q + 1) * X - q * q * q - 2 * q + 1 < q * q * (q + 1) * X := by omega
+  have hrhs_sq : (q * q * (q + 1) * X - q * q * q - 2 * q + 1) * (q * q * (q + 1) * X - q * q * q - 2 * q + 1)
+                 ≤ (q * q * (q + 1) * X) * (q * q * (q + 1) * X) :=
+    mul_ge_mul_of_ge (by omega) (by omega) ha1_pos ha1_pos
+  have hrhs : (q + 1) * ((q * q * (q + 1) * X - q * q * q - 2 * q + 1) * (q * q * (q + 1) * X - q * q * q - 2 * q + 1))
+              ≤ (q + 1) * ((q * q * (q + 1) * X) * (q * q * (q + 1) * X)) :=
+    mul_ge_mul_of_ge (by omega : q + 1 ≥ q + 1) hrhs_sq (by omega) (sq_nonneg_int _)
+  have h3X : 3 * X - 2 * q * q - 2 * q ≥ 0 := by
+    have hq2_2q : q * q ≥ 2 * q := mul_ge_mul_of_ge hq (by omega : q ≥ q) (by omega) (by omega)
+    have heq : 3 * X - 2 * q * q - 2 * q = 3 * (X - q * q) + (q * q - 2 * q) := by grind
+    omega
+  have hk_lb : 2 * ((q * q * X - 1) * (q * X - 1)) > (2 * q * q * q - 3) * (X * X) := by
+    have hXpos : X * (3 * X - 2 * q * q - 2 * q) ≥ 0 := Int.mul_nonneg (by omega) h3X
+    have heq : 2 * ((q * q * X - 1) * (q * X - 1)) - (2 * q * q * q - 3) * (X * X)
+               = X * (3 * X - 2 * q * q - 2 * q) + 2 := by grind
+    omega
+  have hc2m2 : (q * q + 1) * (q * q + q + 1) - 2 ≥ 33 := by
+    have hm : (q * q + 1) * (q * q + q + 1) ≥ 5 * 7 :=
+      mul_ge_mul_of_ge (by omega : q * q + 1 ≥ 5) (by omega : q * q + q + 1 ≥ 7) (by omega) (by omega)
+    omega
+  have hpoly : ((q * q + 1) * (q * q + q + 1) - 2) * (2 * q * q * q - 3)
+               ≥ q * q * q * ((q + 1) * (q + 1) * (q + 1)) := by
+    have hq2_2q : q * q ≥ 2 * q := mul_ge_mul_of_ge hq (by omega : q ≥ q) (by omega) (by omega)
+    have hinner2 : q * q * (2 * (q * q) + q + 1) - 4 * q - 6 ≥ 2 * (q * q) := by
+      have hm : q * q * (2 * (q * q) + q + 1) ≥ q * q * 11 :=
+        mul_ge_mul_of_ge (by omega : q * q ≥ q * q) (by omega : 2 * (q * q) + q + 1 ≥ 11) (by omega) (by omega)
+      omega
+    have hbig : q * q * q * (q * q * (2 * (q * q) + q + 1) - 4 * q - 6) ≥ 8 * (2 * (q * q)) :=
+      mul_ge_mul_of_ge hq3 hinner2 (by omega) (by omega)
+    have heq := hdp_poly_id q
+    omega
+  have hstep1 : (2 * ((q * q + 1) * (q * q + q + 1)) - 4) * (q * ((q * q * X - 1) * (q * X - 1)))
+                > ((q * q + 1) * (q * q + q + 1) - 2) * (q * ((2 * q * q * q - 3) * (X * X))) := by
+    have hpos1 : q * (2 * ((q * q * X - 1) * (q * X - 1)) - (2 * q * q * q - 3) * (X * X)) > 0 :=
+      Int.mul_pos (by omega) (by omega)
+    have hpos2 : ((q * q + 1) * (q * q + q + 1) - 2) * (q * (2 * ((q * q * X - 1) * (q * X - 1)) - (2 * q * q * q - 3) * (X * X))) > 0 :=
+      Int.mul_pos (by omega) hpos1
+    have heq := hdp_step1_id q X
+    omega
+  have hstep2 : ((q * q + 1) * (q * q + q + 1) - 2) * (q * ((2 * q * q * q - 3) * (X * X)))
+                ≥ (q + 1) * ((q * q * (q + 1) * X) * (q * q * (q + 1) * X)) := by
+    have hqX2 : q * (X * X) ≥ 0 := Int.mul_nonneg (by omega) (sq_nonneg_int X)
+    have hmul : (((q * q + 1) * (q * q + q + 1) - 2) * (2 * q * q * q - 3)
+                 - q * q * q * ((q + 1) * (q + 1) * (q + 1))) * (q * (X * X)) ≥ 0 :=
+      Int.mul_nonneg (by omega) hqX2
+    have heq := hdp_step2_id q X
+    omega
+  omega
 
 end DrgBannaiItoQuantumRicci
